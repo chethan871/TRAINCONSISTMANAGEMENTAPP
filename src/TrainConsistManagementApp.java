@@ -1,26 +1,64 @@
-import java.util.Arrays;
+// UC18: Linear Search for Bogie ID
 
-public class TrainConsistManagementApp{
+class BogieSearch {
+
+    // Linear Search Method
+    public static boolean searchBogie(String[] bogieIds, String key) {
+
+        // Traverse array sequentially
+        for (int i = 0; i < bogieIds.length; i++) {
+
+            // Compare using equals()
+            if (bogieIds[i].equals(key)) {
+                return true; // Match found → stop early
+            }
+        }
+
+        return false; // No match found after full traversal
+    }
+
+    // Display result
+    public static void displayResult(String key, boolean found) {
+        if (found) {
+            System.out.println("Bogie ID " + key + " FOUND in the consist.");
+        } else {
+            System.out.println("Bogie ID " + key + " NOT FOUND in the consist.");
+        }
+    }
+}
+
+// Main Application
+public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
-        System.out.println("=========================================");
-        System.out.println(" UC17 - Sort Bogie Names Using Arrays.sort() ");
-        System.out.println("=========================================\n");
+        // Sample bogie IDs (unsorted)
+        String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
 
-        // Create array of bogie names
-        String[] bogieNames = {"Sleeper", "AC Chair", "First Class", "General", "Luxury"};
+        // Test Cases
 
-        // Display original order
-        System.out.println("Original Bogie Names:");
-        System.out.println(Arrays.toString(bogieNames));
+        System.out.println("---- Linear Search Tests ----");
 
-        // Sort using Arrays.sort()
-        Arrays.sort(bogieNames);
+        // 1. Bogie Found
+        String key1 = "BG309";
+        BogieSearch.displayResult(key1, BogieSearch.searchBogie(bogieIds, key1));
 
-        // Display sorted result
-        System.out.println("\nSorted Bogie Names (Alphabetical):");
-        System.out.println(Arrays.toString(bogieNames));
+        // 2. Bogie Not Found
+        String key2 = "BG999";
+        BogieSearch.displayResult(key2, BogieSearch.searchBogie(bogieIds, key2));
 
-        System.out.println("\nUC17 sorting completed...");
+        // 3. First Element Match
+        String key3 = "BG101";
+        BogieSearch.displayResult(key3, BogieSearch.searchBogie(bogieIds, key3));
+
+        // 4. Last Element Match
+        String key4 = "BG550";
+        BogieSearch.displayResult(key4, BogieSearch.searchBogie(bogieIds, key4));
+
+        // 5. Single Element Array
+        String[] single = {"BG101"};
+        String key5 = "BG101";
+        BogieSearch.displayResult(key5, BogieSearch.searchBogie(single, key5));
+
+        System.out.println("\nProgram continues after search...");
     }
 }
